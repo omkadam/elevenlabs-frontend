@@ -6,12 +6,15 @@ function App() {
   const [downloadUrl, setDownloadUrl] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // const API_URL = 'https://elevenlabs-bf0n.onrender.com' 
+
   const handleUpload = async () => {
     if (!file) return;
     setLoading(true);
     const formData = new FormData();
     formData.append('file', file);
     const res = await axios.post('http://localhost:5000/upload', formData);
+    // const res = await axios.post(`${API_URL}/upload`, formData);
     setDownloadUrl(res.data.downloadUrl);
     setLoading(false);
   };
